@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drum storytelling</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body { margin: 0; }
+
+@keyframes maskTalk {
+  0% { opacity: 0; }
+  2.5% { opacity: 0.16; }
+  5% { opacity: 0.03; }
+  7.5% { opacity: 0.16; }
+  10% { opacity: 0.03; }
+  12.5% { opacity: 0.16; }
+  15% { opacity: 0.03; }
+  17.5% { opacity: 0.16; }
+  20% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@keyframes youTalk {
+  0% { opacity: 0; }
+  25% { opacity: 0; }
+  26% { opacity: 0.12; }
+  27.5% { opacity: 0.04; }
+  29% { opacity: 0.16; }
+  31% { opacity: 0.05; }
+  33% { opacity: 0.14; }
+  35% { opacity: 0.03; }
+  37% { opacity: 0.16; }
+  39% { opacity: 0.05; }
+  41% { opacity: 0.13; }
+  43% { opacity: 0.04; }
+  44.5% { opacity: 0.1; }
+  46% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@keyframes shimmer {
+  0% { opacity: 0.7; }
+  25% { opacity: 0.7; }
+  27% { opacity: 1; }
+  44% { opacity: 1; }
+  46% { opacity: 0.7; }
+  100% { opacity: 0.7; }
+}
+
+@keyframes chapter {
+  0% { opacity: 0.65; transform: scale(1); }
+  1.5% { opacity: 1; transform: scale(1.14); }
+  23.5% { opacity: 1; transform: scale(1.14); }
+  25% { opacity: 0.65; transform: scale(1); }
+  100% { opacity: 0.65; transform: scale(1); }
+}
+
+@keyframes chapterRing {
+  0% { opacity: 0.4; }
+  1.5% { opacity: 1; }
+  23.5% { opacity: 1; }
+  25% { opacity: 0.4; }
+  100% { opacity: 0.4; }
+}
+
+@keyframes chapterText {
+  0% { opacity: 0; transform: translateY(8px); }
+  1.5% { opacity: 1; transform: translateY(0px); }
+  23.5% { opacity: 1; transform: translateY(0px); }
+  25% { opacity: 0; transform: translateY(-6px); }
+  100% { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes clockTick {
+  0% { transform: rotate(0deg); animation-timing-function: steps(12, end); }
+  20% { transform: rotate(360deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes sunHands {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(0deg); }
+  70% { transform: rotate(360deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes futureGlow {
+  0% { opacity: 0.5; }
+  48% { opacity: 0.5; }
+  51% { opacity: 1; }
+  70% { opacity: 1; }
+  73% { opacity: 0.5; }
+  100% { opacity: 0.5; }
+}
+
+@keyframes hlA {
+  0% { opacity: 0.5; }
+  2% { opacity: 1; }
+  20% { opacity: 1; }
+  23% { opacity: 0.5; }
+  100% { opacity: 0.5; }
+}
+
+@keyframes hlB {
+  0% { opacity: 0.5; }
+  25% { opacity: 0.5; }
+  27% { opacity: 1; }
+  45% { opacity: 1; }
+  48% { opacity: 0.5; }
+  100% { opacity: 0.5; }
+}
+
+@keyframes hlF {
+  0% { opacity: 0.5; }
+  50% { opacity: 0.5; }
+  52% { opacity: 1; }
+  70% { opacity: 1; }
+  73% { opacity: 0.5; }
+  100% { opacity: 0.5; }
+}
+
+@keyframes hlC {
+  0% { opacity: 0.5; }
+  75% { opacity: 0.5; }
+  77% { opacity: 1; }
+  95% { opacity: 1; }
+  98% { opacity: 0.5; }
+  100% { opacity: 0.5; }
+}
+
+@keyframes say {
+  0% { opacity: 0; transform: translateY(10px); }
+  0.75% { opacity: 1; transform: translateY(0px); }
+  5% { opacity: 1; transform: translateY(0px); }
+  6% { opacity: 0; transform: translateY(-8px); }
+  100% { opacity: 0; transform: translateY(-8px); }
+}
+
+@keyframes pend {
+  0% { opacity: 0; transform: translateY(14px); }
+  24.5% { opacity: 0; transform: translateY(-6px); }
+  26.5% { opacity: 1; transform: translateY(0px); }
+  44% { opacity: 1; transform: translateY(0px); }
+  46% { opacity: 0; transform: translateY(14px); }
+  100% { opacity: 0; transform: translateY(14px); }
+}
+
+@keyframes sway {
+  0% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+  100% { transform: rotate(-5deg); }
+}
+
+@keyframes drift {
+  0% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+  100% { transform: rotate(-6deg); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinRev {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes wobble {
+  0% { transform: scale(1.015, 0.985) rotate(0deg); }
+  50% { transform: scale(0.985, 1.015) rotate(4deg); }
+  100% { transform: scale(1.015, 0.985) rotate(0deg); }
+}
+
+@keyframes ringTalk {
+  0% { opacity: 0; transform: scale(0.94); }
+  73% { opacity: 0; transform: scale(0.94); }
+  78% { opacity: 1; transform: scale(1.01); }
+  84% { opacity: 0.85; transform: scale(1.015); }
+  90% { opacity: 1; transform: scale(1.02); }
+  95.5% { opacity: 0.6; transform: scale(0.99); }
+  98.5% { opacity: 0; transform: scale(0.94); }
+  100% { opacity: 0; transform: scale(0.94); }
+}
+
+@keyframes skyTalk {
+  0% { opacity: 0; }
+  73% { opacity: 0; }
+  77.5% { opacity: 1; }
+  94.75% { opacity: 1; }
+  98.5% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@keyframes twinkle {
+  0% { opacity: 1; }
+  50% { opacity: 0.35; }
+  100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim { animation: none !important; }
+  .cap-first { opacity: 1 !important; }
+  .pend-still { opacity: 1 !important; }
+}
+</style>
+</helmet>
+<div style="position: relative; width: 1920px; height: 1080px; box-sizing: border-box; padding: 0 96px; overflow: hidden; background: linear-gradient(115deg, rgba(150, 160, 255, 0) 28%, rgba(150, 160, 255, 0.025) 42%, rgba(200, 190, 255, 0.05) 50%, rgba(150, 160, 255, 0.025) 58%, rgba(150, 160, 255, 0) 72%), radial-gradient(ellipse at 50% 0%, #0A1330 0%, #050A1C 48%, #02040C 100%); color: #F3F1EC; font-family: 'Space Grotesk', system-ui, sans-serif; display: grid; grid-template-columns: minmax(0, 1fr) 760px minmax(0, 1fr); column-gap: 72px; align-items: center;">
+
+  <div aria-hidden="true" style="position: absolute; left: 0px; top: 0px; width: 100%; height: 100%; z-index: 0; pointer-events: none; background-image: radial-gradient(circle at center, rgba(255, 255, 255, 0.7) 0px, rgba(255, 255, 255, 0) 1.3px), radial-gradient(circle at center, rgba(255, 255, 255, 0.6) 0px, rgba(255, 255, 255, 0) 1.2px), radial-gradient(circle at center, rgba(255, 255, 255, 0.7) 0px, rgba(255, 255, 255, 0) 1.3px), radial-gradient(circle at center, rgba(255, 255, 255, 0.55) 0px, rgba(255, 255, 255, 0) 1.1px), radial-gradient(circle at center, rgba(255, 255, 255, 0.65) 0px, rgba(255, 255, 255, 0) 1.2px); background-size: 137px 149px, 211px 193px, 263px 281px, 331px 307px, 97px 113px; background-position: 0px 0px, 47px 81px, 113px 29px, 191px 157px, 61px 23px;"></div>
+  <div class="anim" aria-hidden="true" style="position: absolute; left: 0px; top: 0px; width: 100%; height: 100%; z-index: 0; pointer-events: none; background-image: radial-gradient(circle at center, rgba(255, 255, 255, 0.95) 0px, rgba(255, 255, 255, 0) 1.7px), radial-gradient(circle at center, rgba(255, 232, 205, 0.9) 0px, rgba(255, 232, 205, 0) 1.6px), radial-gradient(circle at center, rgba(205, 222, 255, 0.95) 0px, rgba(205, 222, 255, 0) 1.8px); background-size: 389px 353px, 457px 419px, 523px 497px; background-position: 71px 131px, 233px 59px, 17px 271px; animation: twinkle 3.8s ease-in-out infinite; animation-play-state: {{play}};"></div>
+  <div class="anim" aria-hidden="true" style="position: absolute; left: 0px; top: 0px; width: 100%; height: 100%; z-index: 0; pointer-events: none; background-image: radial-gradient(circle at center, rgba(255, 255, 255, 1) 0px, rgba(210, 225, 255, 0.55) 1.6px, rgba(210, 225, 255, 0) 4.5px), radial-gradient(circle at center, rgba(255, 250, 235, 1) 0px, rgba(255, 235, 205, 0.5) 1.5px, rgba(255, 235, 205, 0) 4px), radial-gradient(circle at center, rgba(255, 255, 255, 0.95) 0px, rgba(200, 215, 255, 0.5) 1.4px, rgba(200, 215, 255, 0) 3.8px); background-size: 613px 571px, 727px 683px, 853px 641px; background-position: 301px 97px, 89px 389px, 557px 211px; animation: twinkle 5.6s ease-in-out -2s infinite; animation-play-state: {{play}};"></div>
+
+  <p style="position: absolute; left: 24px; bottom: 28px; z-index: 2; max-width: 600px; margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 14px; line-height: 1.45; color: #8E919B;">Story written from documented Sámi experiences of Norwegianization, not one person’s words. Drum symbols simplified from South Sámi drum motifs; their meanings vary from drum to drum.</p>
+
+  <div style="position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-end; text-align: right;">
+    <div class="anim" style="display: flex; flex-direction: column; align-items: flex-end; gap: 10px; animation: hlA {{dur}} ease-in-out infinite; animation-play-state: {{play}};">
+      <p style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 18px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: {{leftText}};">The Mask</p>
+      <p style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 26px; line-height: 1.2; color: #A7A9B2;">who I have to be outside · careful · quiet</p>
+    </div>
+    <div style="position: relative; width: 100%; height: 180px; margin-top: 40px;">
+      <p class="anim cap-first" style="position: absolute; top: 0px; left: 0px; right: 0px; margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-size: 46px; line-height: 1.1; color: #F3F1EC; opacity: 0; animation: say {{capDur}} ease-out {{p0}} infinite both; animation-play-state: {{play}};">“At school I answer in Norwegian. Smile. Fit in.”</p>
+      <p class="anim" style="position: absolute; top: 0px; left: 0px; right: 0px; margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-size: 46px; line-height: 1.1; color: #F3F1EC; opacity: 0; animation: say {{capDur}} ease-out {{p1}} infinite both; animation-play-state: {{play}};">“Leave the gákti at home. Don’t give them a reason.”</p>
+      <p class="anim" style="position: absolute; top: 0px; left: 0px; right: 0px; margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-size: 46px; line-height: 1.1; color: #F3F1EC; opacity: 0; animation: say {{capDur}} ease-out {{p2}} infinite both; animation-play-state: {{play}};">“Don’t joik where they can hear. They’ll laugh.”</p>
+      <p class="anim" style="position: absolute; top: 0px; left: 0px; right: 0px; margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-size: 46px; line-height: 1.1; color: #F3F1EC; opacity: 0; animation: say {{capDur}} ease-out {{p3}} infinite both; animation-play-state: {{play}};">“If I stop pretending, who am I out there?”</p>
+    </div>
+  </div>
+
+  <div style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 14px;">
+    <div style="position: relative; z-index: 2; width: 760px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;">
+      <p class="anim" style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 16px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: {{futureText}}; animation: hlF {{dur}} ease-in-out infinite; animation-play-state: {{play}};">The Future</p>
+      <div style="position: relative; width: 100%; height: 70px;">
+        <p class="anim cap-first" style="position: absolute; top: 0px; left: 0px; right: 0px; margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 26px; font-weight: 500; line-height: 1.3; color: #FFE9A6; text-shadow: 0 0 18px rgba(2, 4, 12, 0.9); opacity: 0; animation: say {{capDur}} ease-out {{u0}} infinite both; animation-play-state: {{play}};">“One day you’ll answer her in Sámi, and the Mask will listen too.”</p>
+        <p class="anim" style="position: absolute; top: 0px; left: 0px; right: 0px; margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 26px; font-weight: 500; line-height: 1.3; color: #FFE9A6; text-shadow: 0 0 18px rgba(2, 4, 12, 0.9); opacity: 0; animation: say {{capDur}} ease-out {{u1}} infinite both; animation-play-state: {{play}};">“Mask, you kept us safe. Real You, you kept us whole.”</p>
+        <p class="anim" style="position: absolute; top: 0px; left: 0px; right: 0px; margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 26px; font-weight: 500; line-height: 1.3; color: #FFE9A6; text-shadow: 0 0 18px rgba(2, 4, 12, 0.9); opacity: 0; animation: say {{capDur}} ease-out {{u2}} infinite both; animation-play-state: {{play}};">“Where I am, kids joik on the radio and nobody laughs.”</p>
+        <p class="anim" style="position: absolute; top: 0px; left: 0px; right: 0px; margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 26px; font-weight: 500; line-height: 1.3; color: #FFE9A6; text-shadow: 0 0 18px rgba(2, 4, 12, 0.9); opacity: 0; animation: say {{capDur}} ease-out {{u3}} infinite both; animation-play-state: {{play}};">“Where I am, you two speak with one voice, in two languages.”</p>
+      </div>
+    </div>
+
+    <div style="position: relative; width: 760px; height: 760px;">
+
+      <div aria-hidden="true" style="position: absolute; left: -200px; top: -200px; width: 1160px; height: 1160px; pointer-events: none;">
+        <div class="anim" style="position: absolute; left: 0px; top: 0px; width: 100%; height: 100%; background: radial-gradient(circle at 50% 50%, rgba(25, 60, 140, 0) 0px, rgba(25, 60, 140, 0) 330px, rgba(25, 60, 140, 0.55) 362px, rgba(40, 45, 130, 0.4) 450px, rgba(30, 30, 90, 0.18) 520px, rgba(2, 4, 12, 0) 580px); opacity: 0; animation: skyTalk {{dur}} ease-in-out infinite; animation-play-state: {{play}};"></div>
+
+        <div class="anim" style="position: absolute; left: 0px; top: 0px; width: 100%; height: 100%; mix-blend-mode: screen; opacity: 0.6; animation: ringTalk {{dur}} ease-in-out 0.12s infinite; animation-play-state: {{play}};">
+          <div class="anim" style="position: absolute; left: 0px; top: 0px; width: 100%; height: 100%; filter: blur(26px); animation: wobble 20s ease-in-out -6s infinite; animation-play-state: {{play}};">
+            <div class="anim" style="position: absolute; left: 0px; top: 0px; width: 100%; height: 100%; background: conic-gradient(from 0deg at 50% 50%, rgba(70, 255, 180, 0.85) 0deg, rgba(60, 220, 255, 0.6) 60deg, rgba(150, 110, 255, 0.7) 120deg, rgba(255, 80, 180, 0.75) 180deg, rgba(150, 110, 255, 0.6) 240deg, rgba(60, 230, 200, 0.7) 300deg, rgba(70, 255, 180, 0.85) 360deg); -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 280px, rgba(0, 0, 0, 0.35) 315px, rgba(0, 0, 0, 1) 348px, rgba(0, 0, 0, 0.45) 395px, rgba(0, 0, 0, 0) 470px); mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 280px, rgba(0, 0, 0, 0.35) 315px, rgba(0, 0, 0, 1) 348px, rgba(0, 0, 0, 0.45) 395px, rgba(0, 0, 0, 0) 470px); animation: spin 90s linear infinite; animation-play-state: {{play}};"></div>
+          </div>
+        </div>
+
+        <div class="anim" style="position: absolute; left: 0px; top: 0px; width: 100%; height: 100%; mix-blend-mode: screen; opacity: 0.6; animation: ringTalk {{dur}} ease-in-out 0.06s infinite; animation-play-state: {{play}};">
+          <div class="anim" style="position: absolute; left: 0px; top: 0px; width: 100%; height: 100%; filter: blur(10px); animation: wobble 17s ease-in-out -9s infinite; animation-play-state: {{play}};">
+            <div class="anim" style="position: absolute; left: 0px; top: 0px; width: 100%; height: 100%; -webkit-mask-image: repeating-conic-gradient(from 0deg at 50% 50%, rgba(0, 0, 0, 1) 0deg, rgba(0, 0, 0, 0.75) 15deg, rgba(0, 0, 0, 0.3) 30deg, rgba(0, 0, 0, 0.75) 45deg, rgba(0, 0, 0, 1) 60deg); mask-image: repeating-conic-gradient(from 0deg at 50% 50%, rgba(0, 0, 0, 1) 0deg, rgba(0, 0, 0, 0.75) 15deg, rgba(0, 0, 0, 0.3) 30deg, rgba(0, 0, 0, 0.75) 45deg, rgba(0, 0, 0, 1) 60deg); animation: spin 24s linear infinite; animation-play-state: {{play}};">
+              <div class="anim" style="position: absolute; left: 0px; top: 0px; width: 100%; height: 100%; background: conic-gradient(from 0deg at 50% 50%, rgba(255, 90, 190, 0.8) 0deg, rgba(90, 255, 190, 0.9) 70deg, rgba(120, 140, 255, 0.55) 130deg, rgba(255, 90, 190, 0.8) 200deg, rgba(90, 255, 190, 0.9) 270deg, rgba(255, 90, 190, 0.8) 360deg); -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 318px, rgba(0, 0, 0, 1) 342px, rgba(0, 0, 0, 1) 354px, rgba(0, 0, 0, 0) 382px); mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 318px, rgba(0, 0, 0, 1) 342px, rgba(0, 0, 0, 1) 354px, rgba(0, 0, 0, 0) 382px); animation: spinRev 70s linear infinite; animation-play-state: {{play}};"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="anim" style="position: absolute; left: 0px; top: 0px; width: 100%; height: 100%; mix-blend-mode: screen; opacity: 0.6; animation: ringTalk {{dur}} ease-in-out 0s infinite; animation-play-state: {{play}};">
+          <div class="anim" style="position: absolute; left: 0px; top: 0px; width: 100%; height: 100%; filter: blur(2.5px); animation: wobble 17s ease-in-out -9s infinite; animation-play-state: {{play}};">
+            <div class="anim" style="position: absolute; left: 0px; top: 0px; width: 100%; height: 100%; -webkit-mask-image: repeating-conic-gradient(from 10deg at 50% 50%, rgba(0, 0, 0, 1) 0deg, rgba(0, 0, 0, 0.7) 18deg, rgba(0, 0, 0, 0.2) 36deg, rgba(0, 0, 0, 0.7) 54deg, rgba(0, 0, 0, 1) 72deg); mask-image: repeating-conic-gradient(from 10deg at 50% 50%, rgba(0, 0, 0, 1) 0deg, rgba(0, 0, 0, 0.7) 18deg, rgba(0, 0, 0, 0.2) 36deg, rgba(0, 0, 0, 0.7) 54deg, rgba(0, 0, 0, 1) 72deg); animation: spinRev 32s linear infinite; animation-play-state: {{play}};">
+              <div class="anim" style="position: absolute; left: 0px; top: 0px; width: 100%; height: 100%; background: conic-gradient(from 90deg at 50% 50%, rgba(120, 255, 200, 0.85) 0deg, rgba(255, 120, 200, 0.8) 90deg, rgba(140, 160, 255, 0.7) 180deg, rgba(255, 120, 200, 0.8) 270deg, rgba(120, 255, 200, 0.85) 360deg); -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 339px, rgba(0, 0, 0, 1) 346px, rgba(0, 0, 0, 1) 350px, rgba(0, 0, 0, 0) 357px); mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 339px, rgba(0, 0, 0, 1) 346px, rgba(0, 0, 0, 1) 350px, rgba(0, 0, 0, 0) 357px); animation: spin 50s linear infinite; animation-play-state: {{play}};"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <svg viewBox="0 0 480 480" width="760" height="760" role="img" aria-label="A Sámi drum split by a face profile. The red face on the left is The Mask, with a small clock. The blue side on the right is The Real You, painted with drum symbols: the sun Beaivi, a goahti tent, the mother goddesses, a person, reindeer, a corral, mountains and a tree, with pendants hanging from the rim. The yellow sun is The Future and the northern lights around the drum are The Past. Each part lights up when it speaks." style="position: relative; display: block; overflow: visible;">
+
+        <g class="anim" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0; animation: skyTalk {{dur}} ease-in-out infinite; animation-play-state: {{play}};">
+          <g transform="translate(240 240)"><g class="anim" style="transform-origin: 0 0; animation: spin 80s linear infinite; animation-play-state: {{play}};"><g transform="translate(-240 -240)">
+            <path d="M 511.4 240.0 L 515.5 259.3 L 513.8 278.5 L 507.4 296.8 L 498.8 314.2 L 490.0 331.0 L 482.2 347.8 L 474.5 364.7 L 465.3 380.8 L 453.0 394.8 L 437.8 406.0 L 421.0 414.8 L 404.7 422.9 L 390.4 432.5 L 378.3 445.0 L 367.0 460.0 L 354.9 475.5 L 340.6 489.0 L 323.9 498.3 L 305.6 503.3 L 286.8 505.3 L 268.0 506.6 L 249.4 508.4 L 230.6 510.3 L 211.6 510.6 L 192.9 507.1 L 175.5 498.8 L 159.9 486.6 L 145.9 473.0 L 132.3 460.9 L 117.7 451.8 L 101.4 445.5 L 83.6 440.2 L 65.9 433.4 L 50.0 423.5 L 36.7 410.6 L 25.7 395.7 L 15.3 380.4 L 4.4 365.3 L -7.4 350.1 L -18.4 334.1 L -26.4 316.4 L -29.1 297.2 L -26.4 277.4 L -19.8 258.2 L -12.6 240.0 L -7.3 222.7 L -5.1 205.6 L -5.1 187.9 L -4.9 169.8 L -2.4 151.8 L 3.5 134.7 L 11.8 118.7 L 20.9 103.1 L 29.1 86.8 L 36.4 69.2 L 44.1 50.8 L 54.1 33.5 L 67.8 19.6 L 85.2 10.6 L 105.0 6.2 L 125.2 4.6 L 144.3 3.1 L 162.0 -0.0 L 178.9 -5.1 L 195.8 -10.7 L 213.2 -14.5 L 231.1 -15.3 L 248.8 -13.4 L 266.3 -10.5 L 283.9 -8.9 L 302.2 -9.6 L 321.8 -11.7 L 342.1 -12.8 L 362.0 -10.1 L 379.7 -2.0 L 394.4 11.1 L 406.2 27.3 L 416.5 44.0 L 426.9 59.5 L 438.1 73.8 L 449.6 87.7 L 459.7 102.7 L 467.0 119.3 L 471.3 137.0 L 474.0 154.8 L 477.3 171.9 L 483.4 188.3 L 492.5 204.5 L 502.9 221.6 Z" stroke="#7DFFC4" stroke-opacity="0.55" stroke-width="1.2"></path>
+          </g></g></g>
+          <g transform="translate(240 240)"><g class="anim" style="transform-origin: 0 0; animation: spinRev 110s linear infinite; animation-play-state: {{play}};"><g transform="translate(-240 -240)">
+            <path d="M 515.1 240.0 L 511.7 259.0 L 505.4 277.3 L 497.1 294.7 L 488.1 311.1 L 479.4 327.1 L 471.8 343.2 L 465.4 359.9 L 459.9 377.4 L 454.3 395.7 L 447.6 414.2 L 439.0 432.2 L 427.7 448.5 L 413.7 462.4 L 397.4 473.3 L 379.4 481.4 L 360.5 487.0 L 341.5 491.3 L 322.9 495.0 L 304.6 499.1 L 286.5 503.8 L 268.3 509.1 L 249.6 514.2 L 230.3 518.0 L 210.6 519.3 L 191.1 517.4 L 172.2 511.8 L 154.6 502.8 L 138.6 491.1 L 124.0 477.9 L 110.5 464.4 L 97.3 451.5 L 83.9 439.8 L 69.7 429.2 L 54.5 419.2 L 38.7 408.9 L 23.2 397.5 L 8.9 384.4 L -3.2 369.3 L -12.3 352.3 L -18.3 334.0 L -21.5 315.0 L -22.8 295.9 L -23.2 277.0 L -23.7 258.4 L -24.9 240.0 L -27.0 221.3 L -29.4 202.1 L -31.1 182.4 L -31.0 162.3 L -28.0 142.5 L -21.5 123.6 L -11.4 106.3 L 1.9 91.2 L 17.4 78.3 L 34.0 67.1 L 50.6 57.1 L 66.4 47.2 L 81.3 36.9 L 95.4 25.6 L 109.4 13.7 L 123.8 1.7 L 139.2 -9.4 L 156.0 -18.6 L 174.0 -24.9 L 192.8 -28.0 L 211.8 -27.9 L 230.7 -25.5 L 249.1 -21.7 L 267.1 -17.7 L 284.9 -14.4 L 302.9 -12.2 L 321.5 -10.8 L 340.8 -9.6 L 360.7 -7.5 L 380.5 -3.3 L 399.3 3.8 L 416.4 14.3 L 431.0 27.9 L 442.9 44.0 L 452.4 61.8 L 460.1 80.1 L 466.8 98.3 L 473.6 115.8 L 481.0 132.7 L 489.2 149.3 L 497.6 166.1 L 505.4 183.6 L 511.5 201.8 L 515.0 220.8 Z" stroke="#FF9AD5" stroke-opacity="0.45" stroke-width="1"></path>
+          </g></g></g>
+        </g>
+
+        <path d="M 236 20 C 240 50 248 100 252 138 C 254 150 257 158 255 166 C 253 174 247 178 248 186 C 252 198 276 206 285 214 C 289 218 287 223 279 224 C 272 225 264 224 263 229 C 262 234 271 235 270 241 C 269 245 262 245 262 249 C 262 253 269 254 268 259 C 267 265 258 266 259 272 C 260 280 266 284 262 292 C 256 304 240 306 237 316 C 233 340 234 380 232 420 C 231 440 229 452 228 460 A 220 220 0 0 1 236 20 Z" fill="{{left}}"></path>
+        <path class="anim" d="M 236 20 C 240 50 248 100 252 138 C 254 150 257 158 255 166 C 253 174 247 178 248 186 C 252 198 276 206 285 214 C 289 218 287 223 279 224 C 272 225 264 224 263 229 C 262 234 271 235 270 241 C 269 245 262 245 262 249 C 262 253 269 254 268 259 C 267 265 258 266 259 272 C 260 280 266 284 262 292 C 256 304 240 306 237 316 C 233 340 234 380 232 420 C 231 440 229 452 228 460 A 220 220 0 0 1 236 20 Z" fill="#FFFFFF" style="opacity: 0; animation: maskTalk {{dur}} ease-in-out infinite; animation-play-state: {{play}};"></path>
+
+        <path d="M 236 20 C 240 50 248 100 252 138 C 254 150 257 158 255 166 C 253 174 247 178 248 186 C 252 198 276 206 285 214 C 289 218 287 223 279 224 C 272 225 264 224 263 229 C 262 234 271 235 270 241 C 269 245 262 245 262 249 C 262 253 269 254 268 259 C 267 265 258 266 259 272 C 260 280 266 284 262 292 C 256 304 240 306 237 316 C 233 340 234 380 232 420 C 231 440 229 452 228 460 A 220 220 0 1 0 236 20 Z" fill="{{right}}"></path>
+        <path class="anim" d="M 236 20 C 240 50 248 100 252 138 C 254 150 257 158 255 166 C 253 174 247 178 248 186 C 252 198 276 206 285 214 C 289 218 287 223 279 224 C 272 225 264 224 263 229 C 262 234 271 235 270 241 C 269 245 262 245 262 249 C 262 253 269 254 268 259 C 267 265 258 266 259 272 C 260 280 266 284 262 292 C 256 304 240 306 237 316 C 233 340 234 380 232 420 C 231 440 229 452 228 460 A 220 220 0 1 0 236 20 Z" fill="#FFFFFF" style="opacity: 0; animation: youTalk {{dur}} ease-in-out infinite; animation-play-state: {{play}};"></path>
+
+        <path d="M 236 20 C 240 50 248 100 252 138 C 254 150 257 158 255 166 C 253 174 247 178 248 186 C 252 198 276 206 285 214 C 289 218 287 223 279 224 C 272 225 264 224 263 229 C 262 234 271 235 270 241 C 269 245 262 245 262 249 C 262 253 269 254 268 259 C 267 265 258 266 259 272 C 260 280 266 284 262 292 C 256 304 240 306 237 316 C 233 340 234 380 232 420 C 231 440 229 452 228 460" fill="none" stroke="#F3EBDD" stroke-opacity="0.85" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+
+        <g class="anim" fill="none" stroke="#F3EBDD" style="opacity: 0.4; animation: chapterRing {{capDur}} ease-in-out {{c2}} infinite both; animation-play-state: {{play}};">
+          <circle cx="240" cy="240" r="220" stroke-width="2"></circle>
+          <circle cx="240" cy="240" r="226" stroke-width="1"></circle>
+        </g>
+
+        <g transform="translate(140 330)" fill="none" stroke="#F3EBDD" stroke-linecap="round">
+          <circle cx="0" cy="0" r="24" stroke-width="1.6"></circle>
+          <circle cx="0" cy="0" r="29" stroke-width="0.8" stroke-opacity="0.6"></circle>
+          <path d="M 0 -24 V -19 M 24 0 H 19 M 0 24 V 19 M -24 0 H -19" stroke-width="1.4"></path>
+          <path d="M 0 0 L -7 -9" stroke-width="2"></path>
+          <g class="anim" style="transform-origin: 0 0; animation: clockTick {{dur}} linear infinite; animation-play-state: {{play}};">
+            <path d="M 0 0 V -18" stroke-width="1.5"></path>
+          </g>
+          <circle cx="0" cy="0" r="2" fill="#F3EBDD" stroke="none"></circle>
+        </g>
+
+        <g fill="none" stroke="#F3EBDD" stroke-opacity="0.45" stroke-width="1.2" stroke-linecap="round">
+          <path d="M 296 198 H 452"></path>
+          <path d="M 276 296 H 450"></path>
+          <path d="M 240 372 H 414"></path>
+        </g>
+
+        <g fill="none" stroke="#F3EBDD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="translate(334 258)"><g class="anim" style="transform-origin: 0 0; opacity: 0.65; animation: chapter {{capDur}} ease-in-out {{c1}} infinite both; animation-play-state: {{play}};"><g class="anim" style="opacity: 0.7; animation: shimmer {{dur}} ease-in-out {{s0}} infinite both; animation-play-state: {{play}};">
+            <path d="M -20 20 L 0 -22 L 20 20 Z M -4 20 L 0 10 L 4 20 M -5 -30 L 0 -22 L 5 -30"></path>
+          </g></g></g>
+
+          <g transform="translate(404 262)"><g class="anim" style="transform-origin: 0 0; opacity: 0.65; animation: chapter {{capDur}} ease-in-out {{c0}} infinite both; animation-play-state: {{play}};"><g class="anim" style="opacity: 0.7; animation: shimmer {{dur}} ease-in-out {{s1}} infinite both; animation-play-state: {{play}};">
+            <g transform="translate(-26 0) scale(1.2)">
+              <circle cx="0" cy="-16" r="4"></circle>
+              <path d="M 0 -11 L -8 10 L 8 10 Z M -8 -5 H 8"></path>
+            </g>
+            <g transform="translate(-4 0)">
+              <circle cx="0" cy="-16" r="4"></circle>
+              <path d="M 0 -11 L -8 10 L 8 10 Z M -8 -5 H 8"></path>
+            </g>
+            <g transform="translate(15 0)">
+              <circle cx="0" cy="-16" r="4"></circle>
+              <path d="M 0 -11 L -8 10 L 8 10 Z M -8 -5 H 8 M 6 -12 Q 10 -6 6 0"></path>
+            </g>
+            <g transform="translate(34 0)">
+              <circle cx="0" cy="-16" r="4"></circle>
+              <path d="M 0 -11 L -8 10 L 8 10 Z M -8 -5 H 8"></path>
+            </g>
+          </g></g></g>
+
+          <g class="anim" style="opacity: 0.7; animation: shimmer {{dur}} ease-in-out {{s2}} infinite both; animation-play-state: {{play}};">
+            <circle cx="294" cy="246" r="3.5"></circle>
+            <path d="M 294 250 V 268 M 287 256 H 301 M 294 268 L 289 280 M 294 268 L 299 280"></path>
+          </g>
+
+          <g class="anim" style="opacity: 0.7; animation: shimmer {{dur}} ease-in-out {{s3}} infinite both; animation-play-state: {{play}};">
+            <g transform="translate(322 342)">
+              <path d="M -14 0 L 12 0 M -12 0 L -14 14 M -6 0 L -6 14 M 6 0 L 6 14 M 11 0 L 13 14 M 12 0 L 18 -10 L 25 -8 M 18 -10 L 15 -20 M 16 -15 L 11 -18 M 18 -10 L 22 -20 M 20 -15 L 26 -17"></path>
+            </g>
+            <g transform="translate(382 338) scale(-1 1)">
+              <path d="M -14 0 L 12 0 M -12 0 L -14 14 M -6 0 L -6 14 M 6 0 L 6 14 M 11 0 L 13 14 M 12 0 L 18 -10 L 25 -8 M 18 -10 L 15 -20 M 16 -15 L 11 -18 M 18 -10 L 22 -20 M 20 -15 L 26 -17"></path>
+            </g>
+          </g>
+
+          <g class="anim" style="opacity: 0.7; animation: shimmer {{dur}} ease-in-out {{s4}} infinite both; animation-play-state: {{play}};">
+            <circle cx="414" cy="334" r="14"></circle>
+            <circle cx="409" cy="330" r="1.4" fill="#F3EBDD" stroke="none"></circle>
+            <circle cx="418" cy="331" r="1.4" fill="#F3EBDD" stroke="none"></circle>
+            <circle cx="413" cy="339" r="1.4" fill="#F3EBDD" stroke="none"></circle>
+          </g>
+
+          <g class="anim" style="opacity: 0.7; animation: shimmer {{dur}} ease-in-out {{s5}} infinite both; animation-play-state: {{play}};">
+            <path d="M 246 418 L 262 396 L 276 410 L 292 388 L 312 418"></path>
+          </g>
+
+          <g class="anim" style="opacity: 0.7; animation: shimmer {{dur}} ease-in-out {{s6}} infinite both; animation-play-state: {{play}};">
+            <path d="M 346 420 V 386 M 338 398 L 346 388 L 354 398 M 336 410 L 346 398 L 356 410"></path>
+          </g>
+        </g>
+
+        <g transform="translate(345 128)"><g class="anim" style="transform-origin: 0 0; opacity: 0.65; animation: chapter {{capDur}} ease-in-out {{c3}} infinite both; animation-play-state: {{play}};">
+          <g class="anim" style="opacity: 0.5; animation: futureGlow {{dur}} ease-in-out infinite; animation-play-state: {{play}};">
+            <circle cx="0" cy="0" r="62" fill="{{future}}" fill-opacity="0.12"></circle>
+            <circle cx="0" cy="0" r="44" fill="{{future}}" fill-opacity="0.16"></circle>
+          </g>
+          <g fill="none" stroke="{{future}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 0 -30 L 30 0 L 0 30 L -30 0 Z" fill="{{future}}" fill-opacity="0.18"></path>
+            <path d="M 0 -30 V -52 M -7 -52 H 7 M 30 0 H 52 M 52 -7 V 7 M 0 30 V 52 M -7 52 H 7 M -30 0 H -52 M -52 -7 V 7"></path>
+            <path d="M 15 -15 L 25 -25 M 15 15 L 25 25 M -15 15 L -25 25 M -15 -15 L -25 -25"></path>
+            <circle cx="27.5" cy="-27.5" r="2.5"></circle>
+            <circle cx="27.5" cy="27.5" r="2.5"></circle>
+            <circle cx="-27.5" cy="27.5" r="2.5"></circle>
+            <circle cx="-27.5" cy="-27.5" r="2.5"></circle>
+            <path d="M 0 0 V -12" stroke-width="2.2"></path>
+            <g class="anim" style="transform-origin: 0 0; animation: sunHands {{dur}} ease-in-out infinite; animation-play-state: {{play}};">
+              <path d="M 0 0 L 17 0" stroke-width="1.6"></path>
+            </g>
+            <circle cx="0" cy="0" r="2.2" fill="{{future}}" stroke="none"></circle>
+          </g>
+        </g></g>
+
+        <g transform="translate(240 240)"><g class="anim" style="transform-origin: 0 0; animation: drift 14s ease-in-out -7s infinite; animation-play-state: {{play}};"><g transform="translate(-240 -240)" fill="none" stroke="{{rightText}}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="rotate(14 240 240)"><g transform="translate(240 20) rotate(180)"><g class="anim" style="transform-origin: 0 0; animation: sway 2.4s ease-in-out 0s infinite; animation-play-state: {{play}};"><g class="anim pend-still" style="transform-origin: 0 0; opacity: 0; animation: pend {{dur}} ease-in-out {{q0}} infinite both; animation-play-state: {{play}};">
+            <path d="M 0 7.5 V 18.5 M -4.76 10.25 L 4.76 15.75 M 4.76 10.25 L -4.76 15.75"></path>
+          </g></g></g></g>
+          <g transform="rotate(23.5 240 240)"><g transform="translate(240 20) rotate(180)"><g class="anim" style="transform-origin: 0 0; animation: sway 2.4s ease-in-out -0.17s infinite; animation-play-state: {{play}};"><g class="anim pend-still" style="transform-origin: 0 0; opacity: 0; animation: pend {{dur}} ease-in-out {{q1}} infinite both; animation-play-state: {{play}};">
+            <circle cx="0" cy="13.2" r="4.2"></circle>
+          </g></g></g></g>
+          <g transform="rotate(33 240 240)"><g transform="translate(240 20) rotate(180)"><g class="anim" style="transform-origin: 0 0; animation: sway 2.4s ease-in-out -0.34s infinite; animation-play-state: {{play}};"><g class="anim pend-still" style="transform-origin: 0 0; opacity: 0; animation: pend {{dur}} ease-in-out {{q2}} infinite both; animation-play-state: {{play}};">
+            <circle cx="-3.6" cy="12.2" r="3.6"></circle><circle cx="3.6" cy="12.2" r="3.6"></circle>
+          </g></g></g></g>
+          <g transform="rotate(42.5 240 240)"><g transform="translate(240 20) rotate(180)"><g class="anim" style="transform-origin: 0 0; animation: sway 2.4s ease-in-out -0.51s infinite; animation-play-state: {{play}};"><g class="anim pend-still" style="transform-origin: 0 0; opacity: 0; animation: pend {{dur}} ease-in-out {{q3}} infinite both; animation-play-state: {{play}};">
+            <circle cx="0" cy="13.2" r="4.2"></circle>
+          </g></g></g></g>
+          <g transform="rotate(52 240 240)"><g transform="translate(240 20) rotate(180)"><g class="anim" style="transform-origin: 0 0; animation: sway 2.4s ease-in-out -0.68s infinite; animation-play-state: {{play}};"><g class="anim pend-still" style="transform-origin: 0 0; opacity: 0; animation: pend {{dur}} ease-in-out {{q4}} infinite both; animation-play-state: {{play}};">
+            <path d="M 0 7.5 V 18.5 M -4.76 10.25 L 4.76 15.75 M 4.76 10.25 L -4.76 15.75"></path>
+          </g></g></g></g>
+          <g transform="rotate(61.5 240 240)"><g transform="translate(240 20) rotate(180)"><g class="anim" style="transform-origin: 0 0; animation: sway 2.4s ease-in-out -0.85s infinite; animation-play-state: {{play}};"><g class="anim pend-still" style="transform-origin: 0 0; opacity: 0; animation: pend {{dur}} ease-in-out {{q5}} infinite both; animation-play-state: {{play}};">
+            <circle cx="0" cy="13.2" r="4.2"></circle>
+          </g></g></g></g>
+          <g transform="rotate(71 240 240)"><g transform="translate(240 20) rotate(180)"><g class="anim" style="transform-origin: 0 0; animation: sway 2.4s ease-in-out -1.02s infinite; animation-play-state: {{play}};"><g class="anim pend-still" style="transform-origin: 0 0; opacity: 0; animation: pend {{dur}} ease-in-out {{q6}} infinite both; animation-play-state: {{play}};">
+            <circle cx="-3.6" cy="12.2" r="3.6"></circle><circle cx="3.6" cy="12.2" r="3.6"></circle>
+          </g></g></g></g>
+          <g transform="rotate(80.5 240 240)"><g transform="translate(240 20) rotate(180)"><g class="anim" style="transform-origin: 0 0; animation: sway 2.4s ease-in-out -1.19s infinite; animation-play-state: {{play}};"><g class="anim pend-still" style="transform-origin: 0 0; opacity: 0; animation: pend {{dur}} ease-in-out {{q7}} infinite both; animation-play-state: {{play}};">
+            <circle cx="0" cy="13.2" r="4.2"></circle>
+          </g></g></g></g>
+          <g transform="rotate(90 240 240)"><g transform="translate(240 20) rotate(180)"><g class="anim" style="transform-origin: 0 0; animation: sway 2.4s ease-in-out -1.36s infinite; animation-play-state: {{play}};"><g class="anim pend-still" style="transform-origin: 0 0; opacity: 0; animation: pend {{dur}} ease-in-out {{q8}} infinite both; animation-play-state: {{play}};">
+            <path d="M 0 7.5 V 18.5 M -4.76 10.25 L 4.76 15.75 M 4.76 10.25 L -4.76 15.75"></path>
+          </g></g></g></g>
+          <g transform="rotate(99.5 240 240)"><g transform="translate(240 20) rotate(180)"><g class="anim" style="transform-origin: 0 0; animation: sway 2.4s ease-in-out -1.53s infinite; animation-play-state: {{play}};"><g class="anim pend-still" style="transform-origin: 0 0; opacity: 0; animation: pend {{dur}} ease-in-out {{q9}} infinite both; animation-play-state: {{play}};">
+            <circle cx="0" cy="13.2" r="4.2"></circle>
+          </g></g></g></g>
+          <g transform="rotate(109 240 240)"><g transform="translate(240 20) rotate(180)"><g class="anim" style="transform-origin: 0 0; animation: sway 2.4s ease-in-out -1.70s infinite; animation-play-state: {{play}};"><g class="anim pend-still" style="transform-origin: 0 0; opacity: 0; animation: pend {{dur}} ease-in-out {{q10}} infinite both; animation-play-state: {{play}};">
+            <circle cx="-3.6" cy="12.2" r="3.6"></circle><circle cx="3.6" cy="12.2" r="3.6"></circle>
+          </g></g></g></g>
+          <g transform="rotate(118.5 240 240)"><g transform="translate(240 20) rotate(180)"><g class="anim" style="transform-origin: 0 0; animation: sway 2.4s ease-in-out -1.87s infinite; animation-play-state: {{play}};"><g class="anim pend-still" style="transform-origin: 0 0; opacity: 0; animation: pend {{dur}} ease-in-out {{q11}} infinite both; animation-play-state: {{play}};">
+            <circle cx="0" cy="13.2" r="4.2"></circle>
+          </g></g></g></g>
+          <g transform="rotate(128 240 240)"><g transform="translate(240 20) rotate(180)"><g class="anim" style="transform-origin: 0 0; animation: sway 2.4s ease-in-out -2.04s infinite; animation-play-state: {{play}};"><g class="anim pend-still" style="transform-origin: 0 0; opacity: 0; animation: pend {{dur}} ease-in-out {{q12}} infinite both; animation-play-state: {{play}};">
+            <path d="M 0 7.5 V 18.5 M -4.76 10.25 L 4.76 15.75 M 4.76 10.25 L -4.76 15.75"></path>
+          </g></g></g></g>
+          <g transform="rotate(137.5 240 240)"><g transform="translate(240 20) rotate(180)"><g class="anim" style="transform-origin: 0 0; animation: sway 2.4s ease-in-out -2.21s infinite; animation-play-state: {{play}};"><g class="anim pend-still" style="transform-origin: 0 0; opacity: 0; animation: pend {{dur}} ease-in-out {{q13}} infinite both; animation-play-state: {{play}};">
+            <circle cx="0" cy="13.2" r="4.2"></circle>
+          </g></g></g></g>
+          <g transform="rotate(147 240 240)"><g transform="translate(240 20) rotate(180)"><g class="anim" style="transform-origin: 0 0; animation: sway 2.4s ease-in-out -2.38s infinite; animation-play-state: {{play}};"><g class="anim pend-still" style="transform-origin: 0 0; opacity: 0; animation: pend {{dur}} ease-in-out {{q14}} infinite both; animation-play-state: {{play}};">
+            <circle cx="-3.6" cy="12.2" r="3.6"></circle><circle cx="3.6" cy="12.2" r="3.6"></circle>
+          </g></g></g></g>
+          <g transform="rotate(156.5 240 240)"><g transform="translate(240 20) rotate(180)"><g class="anim" style="transform-origin: 0 0; animation: sway 2.4s ease-in-out -0.25s infinite; animation-play-state: {{play}};"><g class="anim pend-still" style="transform-origin: 0 0; opacity: 0; animation: pend {{dur}} ease-in-out {{q15}} infinite both; animation-play-state: {{play}};">
+            <circle cx="0" cy="13.2" r="4.2"></circle>
+          </g></g></g></g>
+          <g transform="rotate(166 240 240)"><g transform="translate(240 20) rotate(180)"><g class="anim" style="transform-origin: 0 0; animation: sway 2.4s ease-in-out -0.42s infinite; animation-play-state: {{play}};"><g class="anim pend-still" style="transform-origin: 0 0; opacity: 0; animation: pend {{dur}} ease-in-out {{q16}} infinite both; animation-play-state: {{play}};">
+            <path d="M 0 7.5 V 18.5 M -4.76 10.25 L 4.76 15.75 M 4.76 10.25 L -4.76 15.75"></path>
+          </g></g></g></g>
+        </g></g></g>
+      </svg>
+    </div>
+
+    <div style="width: 760px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;">
+      <p class="anim" style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 16px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #6FF0BF; animation: hlC {{dur}} ease-in-out infinite; animation-play-state: {{play}};">The Past</p>
+      <div style="position: relative; width: 100%; height: 76px;">
+        <p class="anim cap-first" style="position: absolute; top: 0px; left: 0px; right: 0px; margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 30px; line-height: 1.2; color: #9DFFD9; text-shadow: 0 0 18px rgba(2, 4, 12, 0.9); opacity: 0; animation: say {{capDur}} ease-out {{a0}} infinite both; animation-play-state: {{play}};">“At the boarding schools, they forbade us that language.”</p>
+        <p class="anim" style="position: absolute; top: 0px; left: 0px; right: 0px; margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 30px; line-height: 1.2; color: #9DFFD9; text-shadow: 0 0 18px rgba(2, 4, 12, 0.9); opacity: 0; animation: say {{capDur}} ease-out {{a1}} infinite both; animation-play-state: {{play}};">“Our parents chose silence, hoping to spare you the shame.”</p>
+        <p class="anim" style="position: absolute; top: 0px; left: 0px; right: 0px; margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 30px; line-height: 1.2; color: #9DFFD9; text-shadow: 0 0 18px rgba(2, 4, 12, 0.9); opacity: 0; animation: say {{capDur}} ease-out {{a2}} infinite both; animation-play-state: {{play}};">“They called our joik sin and took our drums. We kept singing.”</p>
+        <p class="anim" style="position: absolute; top: 0px; left: 0px; right: 0px; margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 30px; line-height: 1.2; color: #9DFFD9; text-shadow: 0 0 18px rgba(2, 4, 12, 0.9); opacity: 0; animation: say {{capDur}} ease-out {{a3}} infinite both; animation-play-state: {{play}};">“The silence was never yours to carry. Come home. I’ll keep the light on.”</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; text-align: left;">
+    <div class="anim" style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px; animation: hlB {{dur}} ease-in-out infinite; animation-play-state: {{play}};">
+      <p style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 18px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: {{rightText}};">The Real You</p>
+      <p style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 21px; line-height: 1.3; color: #A7A9B2;">my Sámi culture · language · joik · gákti</p>
+    </div>
+    <div style="position: relative; width: 100%; height: 180px; margin-top: 40px;">
+      <p class="anim cap-first" style="position: absolute; top: 0px; left: 0px; right: 0px; margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 34px; font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; color: #F3F1EC; opacity: 0; animation: say {{capDur}} ease-out {{f0}} infinite both; animation-play-state: {{play}};">“Grandmother still speaks Sámi to me. I understand every word.”</p>
+      <p class="anim" style="position: absolute; top: 0px; left: 0px; right: 0px; margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 34px; font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; color: #F3F1EC; opacity: 0; animation: say {{capDur}} ease-out {{f1}} infinite both; animation-play-state: {{play}};">“It was sewn by hands that love me. I miss wearing it.”</p>
+      <p class="anim" style="position: absolute; top: 0px; left: 0px; right: 0px; margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 34px; font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; color: #F3F1EC; opacity: 0; animation: say {{capDur}} ease-out {{f2}} infinite both; animation-play-state: {{play}};">“A joik isn’t about someone, it is them. I can’t stay quiet forever.”</p>
+      <p class="anim" style="position: absolute; top: 0px; left: 0px; right: 0px; margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 34px; font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; color: #F3F1EC; opacity: 0; animation: say {{capDur}} ease-out {{f3}} infinite both; animation-play-state: {{play}};">“You’re still part of me. You just don’t get to speak for me anymore.”</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px; width: 100%; margin-top: 24px;">
+      <p style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #8E919B;">On the drum</p>
+      <div style="position: relative; width: 100%; height: 92px;">
+        <div class="anim cap-first" style="position: absolute; top: 0px; left: 0px; right: 0px; display: flex; flex-direction: column; gap: 4px; opacity: 0; animation: chapterText {{capDur}} ease-out {{c0}} infinite both; animation-play-state: {{play}};">
+          <p style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 30px; line-height: 1.15; color: #F3EBDD;">Áhkká</p>
+          <p style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 16px; line-height: 1.4; color: #A7A9B2;">Máttaráhkká and her daughters, the mother goddesses</p>
+        </div>
+        <div class="anim" style="position: absolute; top: 0px; left: 0px; right: 0px; display: flex; flex-direction: column; gap: 4px; opacity: 0; animation: chapterText {{capDur}} ease-out {{c1}} infinite both; animation-play-state: {{play}};">
+          <p style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 30px; line-height: 1.15; color: #F3EBDD;">Goahti</p>
+          <p style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 16px; line-height: 1.4; color: #A7A9B2;">the tent, home</p>
+        </div>
+        <div class="anim" style="position: absolute; top: 0px; left: 0px; right: 0px; display: flex; flex-direction: column; gap: 4px; opacity: 0; animation: chapterText {{capDur}} ease-out {{c2}} infinite both; animation-play-state: {{play}};">
+          <p style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 30px; line-height: 1.15; color: #F3EBDD;">Gievrie</p>
+          <p style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 16px; line-height: 1.4; color: #A7A9B2;">the drum itself. Missionaries seized and burned many; a few have come home</p>
+        </div>
+        <div class="anim" style="position: absolute; top: 0px; left: 0px; right: 0px; display: flex; flex-direction: column; gap: 4px; opacity: 0; animation: chapterText {{capDur}} ease-out {{c3}} infinite both; animation-play-state: {{play}};">
+          <p style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 30px; line-height: 1.15; color: #F3EBDD;">Beaivi</p>
+          <p style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 16px; line-height: 1.4; color: #A7A9B2;">the sun, at the heart of the South Sámi drum</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"speed":{"editor":"range","default":1,"min":0.5,"max":2,"step":0.1,"section":"Motion"},"talking":{"editor":"boolean","default":true,"section":"Motion"},"leftColor":{"editor":"color","default":"#DA291C","options":["#DA291C","#FF6B3D","#FFCD00","#007A33"],"section":"The Mask"},"rightColor":{"editor":"color","default":"#0033A0","options":["#0033A0","#3A6BFF","#007A33","#FFCD00"],"section":"The Real You"},"futureColor":{"editor":"color","default":"#FFCD00","options":["#FFCD00","#007A33","#FFFFFF","#FF6B3D"],"section":"The Future"},"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  parse(hex) {
+    var h = String(hex || '').replace('#', '');
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    if (!/^[0-9a-fA-F]{6}$/.test(h)) return null;
+    var n = parseInt(h, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  hex(rgb) {
+    return '#' + rgb.map(function (v) { return ('0' + Math.round(v).toString(16)).slice(-2); }).join('');
+  }
+  tint(hex, t) {
+    var c = this.parse(hex);
+    if (!c) return hex;
+    return this.hex(c.map(function (v) { return v + (255 - v) * t; }));
+  }
+  renderVals() {
+    var speed = Number(this.props.speed ?? 1) || 1;
+    var t = function (sec) { return (sec / speed).toFixed(2) + 's'; };
+    var left = this.props.leftColor ?? '#DA291C';
+    var right = this.props.rightColor ?? '#0033A0';
+    var future = this.props.futureColor ?? '#FFCD00';
+    var out = {
+      dur: t(12),
+      capDur: t(48),
+      p0: t(0), p1: t(12), p2: t(24), p3: t(36),
+      f0: t(3), f1: t(15), f2: t(27), f3: t(39),
+      u0: t(6), u1: t(18), u2: t(30), u3: t(42),
+      a0: t(9), a1: t(21), a2: t(33), a3: t(45),
+      c0: t(0), c1: t(12), c2: t(24), c3: t(36),
+      play: (this.props.talking ?? true) ? 'running' : 'paused',
+      left: left,
+      right: right,
+      future: future,
+      leftText: this.tint(left, 0.2),
+      rightText: this.tint(right, 0.45),
+      futureText: this.tint(future, 0.35)
+    };
+    for (var i = 0; i < 17; i++) out['q' + i] = t(i * 0.06);
+    for (var k = 0; k < 7; k++) out['s' + k] = t(k * 0.12);
+    return out;
+  }
+}
+</script>
+</body>
+</html>

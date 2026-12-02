@@ -1,0 +1,77 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Abstract.dc.html": {
+      "h": 1080,
+      "title": "Abstract conversation",
+      "w": 1920,
+      "x": 2000,
+      "y": 0
+    },
+    "Books.dc.html": {
+      "h": 1080,
+      "title": "Two books",
+      "w": 1920,
+      "x": 2000,
+      "y": 1200
+    },
+    "Calendars.dc.html": {
+      "h": 1080,
+      "title": "Two calendars",
+      "w": 1920,
+      "x": 4000,
+      "y": 1200
+    },
+    "Drum.dc.html": {
+      "h": 1080,
+      "title": "Drum storytelling",
+      "w": 1920,
+      "x": 4000,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "h": 1080,
+      "title": "The Past & The Future",
+      "w": 1920,
+      "x": 0,
+      "y": 0
+    },
+    "Orbit.dc.html": {
+      "h": 1080,
+      "is_interactive": true,
+      "title": "Josefines world",
+      "w": 1920,
+      "x": 0,
+      "y": 2400
+    },
+    "Wordless.dc.html": {
+      "h": 1080,
+      "title": "Wordless story",
+      "w": 1920,
+      "x": 0,
+      "y": 1200
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-11-19T01:05:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "file": "Main.dc.html",
+    "view": "focused"
+  },
+  "notes": {},
+  "order": [
+    "Main.dc.html",
+    "Abstract.dc.html",
+    "Drum.dc.html",
+    "Books.dc.html",
+    "Calendars.dc.html",
+    "Wordless.dc.html",
+    "Orbit.dc.html"
+  ],
+  "pages": [],
+  "title": "Two Faces Talking"
+}
